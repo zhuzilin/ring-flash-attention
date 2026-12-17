@@ -4,6 +4,9 @@ set -ex
 
 num_gpus=8
 
+python test/test_update_out_and_lse.py
+torchrun --nproc_per_node $num_gpus test/test_update_out_and_lse_distributed.py
+
 tests=(
   test_llama3_flash_attn_varlen_func.py
   test_llama3_prepare_cu_seqlens.py
